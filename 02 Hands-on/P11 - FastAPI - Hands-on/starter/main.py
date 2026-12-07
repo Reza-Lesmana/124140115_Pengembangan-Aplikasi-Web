@@ -15,6 +15,18 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+#bag 3 no1: matkulin matkulout
+class MatkulIn(BaseModel):
+    kode: str = Field(..., pattern=r"^IF\d{2}-\d{5}$", examples=["IF25-22020"])
+    nama: str = Field(..., min_length=3, examples=["Kecerdasan Buatan"])
+    sks: int = Field(..., ge=1, le=6, examples=[3])
+
+
+class MatkulOut(BaseModel):
+    kode: str
+    nama: str
+    sks: int
+
 DATA: list[dict] = [
     {"kode": "IF25-22014", "nama": "Pengembangan Aplikasi Web", "sks": 3},
     {"kode": "IF25-22017", "nama": "Pengembangan Aplikasi Mobile", "sks": 3},
