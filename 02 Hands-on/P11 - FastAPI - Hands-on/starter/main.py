@@ -68,7 +68,7 @@ def sapa_nama(nama: str):
     return {"pesan": f"Halo, {nama}! Selamat datang di API KRS."}
 
 
-#bag3 no 2 POST /matkul (201 Created, 409 Conflict bila kode sudah ada)
+#bag3 no 2 POST /matkul (201 Created, 409 Conflict bila kode sudah ada) (TODO 3)
 @app.post("/matkul", response_model=MatkulOut, status_code=201)
 def tambah_matkul(body: MatkulIn):
     for m in DATA:
@@ -81,5 +81,17 @@ def tambah_matkul(body: MatkulIn):
     DATA.append(matkul_baru)
     return matkul_baru
 
-# TODO 4: PUT /matkul/{kode} dan DELETE /matkul/{kode} (204)
+#bag 3 no4: PUT /matkul/{kode}  (TODO 4)
+@app.put("/matkul/{kode}", response_model=MatkulOut)
+def ubah_matkul(kode: str, body: MatkulIn):
+    for i, m in enumerate(DATA):
+        if m["kode"] == kode:
+            DATA[i] = body.model_dump()
+            return DATA[i]
+    raise HTTPException(
+        status_code=404,
+        detail=f"Mata kuliah dengan kode {kode} tidak ditemukan",
+    )
+
+
 # TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
