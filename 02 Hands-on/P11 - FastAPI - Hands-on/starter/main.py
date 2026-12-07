@@ -50,6 +50,11 @@ def detail_matkul(kode: str):
         detail=f"Mata kuliah dengan kode {kode} tidak ditemukan",
     )
 
+#bag2 no4: bales sapaan
+@app.get("/halo/{nama}")
+def sapa_nama(nama: str):
+    return {"pesan": f"Halo, {nama}! Selamat datang di API KRS."}
+
 
 # TODO 3: model MatkulIn dan POST /matkul (201, 409 bila kode sudah ada)
 # TODO 4: PUT /matkul/{kode} dan DELETE /matkul/{kode} (204)
