@@ -7,3 +7,11 @@ VALUES
   ((SELECT id FROM mahasiswa WHERE nim = '124140115'), 1, 3),
   ((SELECT id FROM mahasiswa WHERE nim = '124140115'), 2, 3),
   ((SELECT id FROM mahasiswa WHERE nim = '124140115'), 3, 3);
+
+-- bag1 no3 : query krs lengkapp join 3 tabel
+SELECT m.nim, m.nama AS nama_mahasiswa, mk.kode, mk.nama AS nama_matkul, mk.sks, k.semester
+FROM krs k
+JOIN mahasiswa m ON k.mahasiswa_id = m.id
+JOIN matkul mk ON k.matkul_id = mk.id
+WHERE k.semester = 3
+ORDER BY m.nim, mk.kode;
