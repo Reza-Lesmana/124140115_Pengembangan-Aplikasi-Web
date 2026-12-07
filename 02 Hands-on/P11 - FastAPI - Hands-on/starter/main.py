@@ -27,7 +27,19 @@ DATA: list[dict] = [
 def beranda():
     return {"pesan": "API KRS berjalan"}
 
+
+NILAI_A = 5  # Digit terakhir NIM 124140115
+
+
 # TODO 1: GET /matkul dengan query sks (opsional) dan batas (bawaan 5 + A)
+@app.get("/matkul")
+def daftar_matkul(sks: int | None = None, batas: int = 5 + NILAI_A):
+    hasil = DATA
+    if sks is not None:
+        hasil = [m for m in hasil if m["sks"] == sks]
+    return hasil[:batas]
+
+
 # TODO 2: GET /matkul/{kode}, 404 bila tidak ada
 # TODO 3: model MatkulIn dan POST /matkul (201, 409 bila kode sudah ada)
 # TODO 4: PUT /matkul/{kode} dan DELETE /matkul/{kode} (204)
